@@ -1,6 +1,14 @@
 # Distributed GPU Training Pipeline
 
-A learning project for training ResNet18 on CIFAR-10 with PyTorch, CUDA, DistributedDataParallel (DDP), and MLflow.
+Train ResNet18 on CIFAR-10 with one PyTorch DistributedDataParallel (DDP) worker per GPU. Track each run in MLflow and compare validation metrics, training time and resource use.
+
+**Verified scope** — The original experiments cover a single worker. The two-GPU command is an experiment to run, with no measured speedup claimed.
+
+## Choose a starting point
+
+- **Reproduce the training workflow** — Follow [setup](#setup), then run the [one-worker command](#train) before scaling up.
+- **Explore the design** — Start with [single-GPU training](notebooks/01_single_gpu.ipynb), add [MLflow](notebooks/02_single_gpu_mlflow.ipynb), then [compare runs](notebooks/03_runs_comparison.ipynb).
+- **Compare GPU counts** — The examples use 16 images per worker on one GPU and 8 per worker on two GPUs. Both give a global batch size of 16. Keep the epoch count and dataset split fixed when comparing throughput.
 
 ## Features
 
